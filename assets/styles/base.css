@@ -33,93 +33,100 @@ body {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     justify-content: center;
-    gap: 24px;
-    padding: 24px;
+    gap: 1.5rem;
+    padding: min(1.5rem, 6vw);
 
     background-color: var(--color-gray-800);
     color: var(--color-white);
-    border-radius: 16px;
-    box-shadow: var(--shadow-md), 0 4px, 8px rgba(0, 0, 0, 0.1);
+    border-radius: 1rem;
+    box-shadow: var(--shadow-md);
     
 }
 
-.card > .card-header {
+.card-header {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-direction: column;
-    gap: 12px;
+    gap: 0.75rem;
 }
 
-.card > .card-header img {
+.card-header :where(img) {
     border-radius: 50%;
 }
 
-.card > .card-header h1 {
+.card-header :where(h1) {
     font-size: 1.5rem;
     font-weight: var(--font-weight-bold);
 }
 
-.card > .card-header p {
+.card-header :where(p) {
     font-size: 1.1rem;
     font-weight: var(--font-weight-medium);
     color: var(--color-green);
     text-align: center;
 }
 
-.card > .description-info {
+.description-info {
     font-size: var(--font-size-default);
     font-weight: var(--font-weight-regular);
     color: var(--color-white);
     text-align: center;
 }
 
-.card > .social-links {
+.social-links {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     min-width: 100%;
     height: auto;
-    gap: 16px;
+    gap: 1rem;
     
 
 }
 
-.card > .social-links ul {
+.social-links :where(ul) {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     list-style: none;
-    gap: 16px;
+    gap: 1rem;
 }
 
-.card > .social-links ul li .social-link-btn {
+.social-link-btn {
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 48px;
+    min-height: 3rem;
+    padding: 0.5rem;
     background-color: var(--color-gray-700);
     color: var(--color-white);
     text-decoration: none;
     font-weight: var(--font-weight-medium);
-    border-radius: 8px;
+    border-radius: 0.5rem;
     transition: color 0.3s ease-in-out, background-color 0.3s ease-in-out;
 }
 
 
-@media (min-width: 1024px) {
+.social-link-btn:where(:hover, :focus-visible) {
+    background-color: var(--color-green);
+    color: var(--color-gray-900);
+}
+
+.social-link-btn:where(:focus-visible) {
+    outline: 0.125rem solid var(--color-green);
+    outline-offset: 0.25rem;
+}
+
+@media (min-width: 64em) {
     .card {
         max-width: 23.4375rem;
-        gap: 32px;
-        padding: 32px;
+        gap: 2rem;
+        padding: 2rem;
     }
 
-    .card > .social-links ul li a[type=button]:hover {
-        background-color: var(--color-green);
-        color: var(--color-gray-900);
-    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .card > .social-links ul li a[type=button] {
+    .social-link-btn {
         transition: none;
     }
 }
